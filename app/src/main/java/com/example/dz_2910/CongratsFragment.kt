@@ -1,0 +1,54 @@
+package com.example.dz_2910
+
+import android.graphics.Typeface
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.fragment.app.Fragment
+import com.airbnb.lottie.LottieDrawable
+
+
+class CongratsFragment : Fragment() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+    }
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        // Inflate the layout for this fragment
+        return inflater.inflate(R.layout.fragment_congrats, container, false)
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        val points : String = readStringFromPrefs(context, "points")
+        val pointsView = view.findViewById<TextView>(R.id.pointsView)
+        pointsView.setText("Поздравляем, вы набрали ${points} баллов!!!!")
+        val anime1 = view.findViewById<com.airbnb.lottie.LottieAnimationView>(R.id.animation_view)
+        val anime2 = view.findViewById<com.airbnb.lottie.LottieAnimationView>(R.id.animation_view1)
+
+        if (points.toInt() <= 1)
+        {
+            anime1.setAnimation(R.raw.cry)
+        }
+        else if (points.toInt() >=2 && points.toInt() <= 3)
+        {
+            anime1.setAnimation(R.raw.stare)
+        }
+        else
+        {
+            anime2.repeatMode = LottieDrawable.RESTART
+            anime2.playAnimation()
+        }
+    }
+    companion object {
+        @JvmStatic
+        fun newInstance() =
+            CongratsFragment().apply {
+            }
+    }
+}

@@ -43,7 +43,7 @@ android {
 
 dependencies {
     val room_version = "2.8.4"
-
+    implementation("com.airbnb.android:lottie:3.4.0")
     implementation("androidx.room:room-runtime:$room_version")
     ksp("androidx.room:room-compiler:$room_version")
     implementation("androidx.fragment:fragment:1.8.5")

@@ -2,6 +2,7 @@
     <!-- Base application theme. -->
     <style name="Base.Theme.Dz_2910" parent="Theme.Material3.DayNight.NoActionBar">
         <item name="android:windowSplashScreenBackground">@color/splash</item>
+        <item name="android:fontFamily">@font/font_russia</item>
     </style>
 
     <style name="Theme.Dz_2910" parent="Base.Theme.Dz_2910" />
