@@ -9,22 +9,27 @@ import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.navigation.fragment.findNavController
+import com.example.dz_2910.databinding.FragmentContentBinding
 
 class ContentFragment : Fragment(R.layout.fragment_content) {
+    private var _binding: FragmentContentBinding? = null // nullable ссылка
+    // Эта property валидна только между onCreateView и onDestroyView
+    private val binding get() = _binding!! // безопасный геттер
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_content, container, false)
+        _binding = FragmentContentBinding.inflate(inflater, container, false)
+        return binding.root
     }
 
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         val navController = findNavController()
-        val button = view.findViewById<Button>(R.id.confirmButton)
-        val usernameField = view.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.userNameField)
-        val passwordField = view.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.passwordField)
+        val button = binding.confirmButton
+        val usernameField = binding.userNameField
+        val passwordField = binding.passwordField
         usernameField.editText?.setText(readStringFromPrefs(context, "username"))
         button.setOnClickListener {
             if (passwordField?.editText?.text.toString() == "1231")
@@ -39,8 +44,8 @@ class ContentFragment : Fragment(R.layout.fragment_content) {
 
     override fun onDestroyView() {
         super.onDestroyView()
-        val usernameField = view?.findViewById<com.google.android.material.textfield.TextInputLayout>(R.id.userNameField)
-        saveStringToPrefs(context, "username", usernameField?.editText?.text.toString())
+        val usernameField = binding.userNameField
+        saveStringToPrefs(context, "username", usernameField.editText?.text.toString())
     }
 }
 fun saveStringToPrefs(context: Context?, key: String, value: String) {

@@ -18,6 +18,7 @@ import kotlinx.coroutines.launch
 import com.example.dz_2910.data.AppDatabase
 import com.example.dz_2910.data.dao.QuestionDao
 import com.example.dz_2910.data.entity.Question
+import com.example.dz_2910.databinding.FragmentSecondBinding
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -32,11 +33,15 @@ private lateinit var buttons: List<Button>
 
 
 class SecondFragment : Fragment(R.layout.fragment_second) {
+    private var _binding: FragmentSecondBinding? = null // nullable ссылка
+    // Эта property валидна только между onCreateView и onDestroyView
+    private val binding get() = _binding!! // безопасный геттер
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.fragment_second, container, false)
+        _binding = FragmentSecondBinding.inflate(inflater, container, false)
+        return binding.root
     }
     var currentQuestion : Int = 0
     var rightAnswers : Int = 0
@@ -47,12 +52,12 @@ class SecondFragment : Fragment(R.layout.fragment_second) {
 
         database = AppDatabase.getDatabase(noncontext)
         questionDao = database.questionDao()
-        questionField = view.findViewById<TextView>(R.id.quetionField)
+        questionField = binding.quetionField
         buttons = listOf(
-            view.findViewById<Button>(R.id.button1),
-            view.findViewById<Button>(R.id.button2),
-            view.findViewById<Button>(R.id.button3),
-            view.findViewById<Button>(R.id.button4)
+            binding.button1,
+            binding.button2,
+            binding.button3,
+            binding.button4,
         )
         initializeDatabase()
         lifecycleScope.launch {
